@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Albert Portfolio</title>
+
+<!-- Professional Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: white;
+    color: black;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+    border-bottom: 2px solid black;
+    position: sticky;
+    top: 0;
+    background: white;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* SECTIONS */
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* PROFILE */
+.profile-img {
+    width: 180px; /* approx milk tea lid size */
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid black;
+}
+
+.second-img { profile2.jpg
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-top: 10px;
+    border: 2px solid black;
+}
+
+/* BUTTONS */
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: 1px solid black;
+    background: white;
+    cursor: pointer;
+}
+
+/* ICONS */
+.icons img {
+    width: 30px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+/* HIDDEN CONTACT */
+#contact-info {
+    display: none;
+    margin-top: 20px;
+}
+
+/* EVENTS */
+.events img {
+    width: 120px;
+    margin: 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <a onclick="scrollToSection('about')">About Me</a>
+    <a onclick="scrollToSection('contact')">Contacts</a>
+    <a onclick="scrollToSection('experience')">Experiences</a>
+</nav>
+
+<!-- HOME -->
+<section>
+    <img src="profile1.jpg" class="profile-img">
+    <h2>John Albert Jonson</h2>
+    <p><b>Sales and Marketing Officer</b></p>
+
+    <img src="profile2.jpg" class="second-img">
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Me</h2>
+    <p>
+    I am a Sales and Marketing professional with experience in customer service and administrative support. 
+    I have a strong background in communication, backed by my degree in Secondary Education major in English 
+    and my Civil Service eligibility.
+    </p>
+
+    <p>
+    I have contributed to business growth through client engagement, marketing support, and building strong 
+    customer relationships. I am adaptable, detail-oriented, and committed to delivering quality results in every task.
+    </p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact</h2>
+
+    <button onclick="toggleContact()">Show Contact Info</button>
+
+    <div id="contact-info">
+        <p>📞 +639998011689</p>
+        <p>📧 jonsonjohnalbert3@gmail.com</p>
+    </div>
+
+    <div class="icons">
+        <!-- LinkedIn -->
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png"
+        onclick="openLink('https://www.linkedin.com/in/john-albert-jonson-5881092a6/')">
+
+        <!-- Facebook -->
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
+        onclick="openLink('https://www.facebook.com/albert.jonson')">
+    </div>
+
+    <button onclick="copyCV()">Copy CV</button>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <h2>Experiences</h2>
+    <p><b>Sales and Marketing Officer</b></p>
+    <p>Skilled in driving growth strategies, client relationships, and marketing campaigns.</p>
+
+    <h3>Past Events</h3>
+
+    <div class="events">
+        <img src="emitt.jpg" onclick="openLink('https://emittistanbul.com/Ana-Sayfa')">
+        <img src="fitur.jpg" onclick="openLink('https://www.ifema.es/en/fitur')">
+        <img src="ttg.jpg" onclick="openLink('https://www.ttgexpo.it/en')">
+        <img src="wtm.jpg" onclick="openLink('https://www.wtm.com/')">
+    </div>
+</section>
+
+<script>
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleContact() {
+    var x = document.getElementById("contact-info");
+    x.style.display = x.style.display === "none" ? "block" : "none";
+}
+
+function openLink(url) {
+    window.open(url, '_blank');
+}
+
+function copyCV() {
+    const cv = `
+John Albert Jonson
+Sales and Marketing Officer
+
+Professional Summary:
+Sales and Marketing professional with experience in customer service and administrative support.
+
+Skills:
+- Client Relationship Management
+- Marketing Campaigns
+- Communication Skills
+- Administrative Support
+
+Experience:
+Sales and Marketing Officer
+
+Events Assisted:
+EMITT, FITUR, TTG, WTM
+    `;
+
+    navigator.clipboard.writeText(cv);
+    alert("CV copied!");
+}
+</script>
+
+</body>
+</html>
