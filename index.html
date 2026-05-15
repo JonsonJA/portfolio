@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>John Albert L. Jonson | Portfolio</title>
+<meta name="description" content="Professional portfolio of John Albert L. Jonson - Sales & Marketing Professional">
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
@@ -103,6 +105,14 @@ button:hover {
 .events img:hover {
     transform: scale(1.05);
 }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+}
 </style>
 </head>
 
@@ -117,24 +127,23 @@ button:hover {
 
 <!-- HOME -->
 <section>
-    <img src="profile1.jpg" class="profile-img">
+    <img src="profile1.jpg" class="profile-img" alt="Profile Image">
     <h2>John Albert L. Jonson</h2>
     <p><b>Marketing & Sales Professional</b></p>
 
-    <img src="profile2.jpg" class="second-img">
+    <img src="profile2.jpg" class="second-img" alt="Secondary Profile Image">
 </section>
 
 <!-- ABOUT -->
 <section id="about">
     <h2>About Me</h2>
     <p>
-        I am a Sales and Marketing professional with experience in customer service and administrative support.
-        I hold a Bachelor’s degree in Secondary Education major in English and Civil Service eligibility.
+        Sales and Marketing professional with experience in customer service and administrative support.
+        Bachelor’s degree in Secondary Education major in English and Civil Service eligibility.
     </p>
 
     <p>
-        I specialize in communication, client engagement, marketing support, and administrative operations.
-        I am adaptable, detail-oriented, and focused on delivering results.
+        Skilled in communication, client engagement, marketing support, and administrative operations.
     </p>
 </section>
 
@@ -165,36 +174,36 @@ button:hover {
     <h2>Experience</h2>
 
     <p><b>Sales & Marketing Assistant</b></p>
-    <p>Handled client communication, marketing support, reporting, and administrative tasks.</p>
+    <p>Handled client communication, marketing support, reporting, and admin tasks.</p>
 
     <p><b>Customer Service Representative (BPO)</b></p>
     <p>Managed customer inquiries, documentation, and account support.</p>
 
     <p><b>SK Treasurer</b></p>
-    <p>Handled budgeting, financial reporting, and administrative coordination.</p>
+    <p>Handled budgeting, financial reporting, and coordination.</p>
 
     <h3>Events</h3>
 
     <div class="events">
-        <img src="EMITT.jpg" onclick="openLink('https://emittistanbul.com/Ana-Sayfa')">
-        <img src="FITUR.jpg" onclick="openLink('https://www.ifema.es/en/fitur')">
-        <img src="TTG.jpg" onclick="openLink('https://www.ttgexpo.it/en')">
-        <img src="WTM.jpg" onclick="openLink('https://www.wtm.com/')">
+        <img src="EMITT.jpg" onclick="openLink('https://emittistanbul.com/Ana-Sayfa')" alt="EMITT">
+        <img src="FITUR.jpg" onclick="openLink('https://www.ifema.es/en/fitur')" alt="FITUR">
+        <img src="TTG.jpg" onclick="openLink('https://www.ttgexpo.it/en')" alt="TTG">
+        <img src="WTM.jpg" onclick="openLink('https://www.wtm.com/')" alt="WTM">
     </div>
 </section>
 
 <script>
 function scrollToSection(id) {
-    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById(id);
+    if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+    }
 }
 
 function toggleContact() {
-    const x = document.getElementById("contact-info");
-    if (x.style.display === "block") {
-        x.style.display = "none";
-    } else {
-        x.style.display = "block";
-    }
+    const el = document.getElementById("contact-info");
+    if (!el) return;
+    el.style.display = (el.style.display === "block") ? "none" : "block";
 }
 
 function openLink(url) {
